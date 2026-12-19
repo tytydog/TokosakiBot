@@ -1,0 +1,67 @@
+@font-face{font-family:tabler;src:url(/static/tabler.ttf)} .ti{font:normal 20px tabler;vertical-align:middle}
+.ti-home:before {
+  content: "\eac1";
+}
+.ti-message-circle:before {
+  content: "\eaed";
+}
+.ti-calendar-event:before {
+  content: "\ea52";
+}
+.ti-target:before {
+  content: "\eb35";
+}
+.ti-brain:before {
+  content: "\f59f";
+}
+.ti-folder:before {
+  content: "\eaad";
+}
+.ti-user-circle:before {
+  content: "\ef68";
+}
+.ti-sparkles:before {
+  content: "\f6d7";
+}
+.ti-chart-bar:before {
+  content: "\ea59";
+}
+.ti-settings:before {
+  content: "\eb20";
+}
+.ti-plus:before {
+  content: "\eb0b";
+}
+.ti-moon:before {
+  content: "\eaf8";
+}
+.ti-sun:before {
+  content: "\eb30";
+}
+.ti-arrow-up:before {
+  content: "\ea25";
+}
+.ti-paperclip:before {
+  content: "\eb02";
+}
+.ti-pencil:before {
+  content: "\eb04";
+}
+.ti-list-check:before {
+  content: "\eb6a";
+}
+.ti-arrow-right:before {
+  content: "\ea1f";
+}
+.ti-menu-2:before {
+  content: "\ec42";
+}
+.ti-refresh:before {
+  content: "\eb13";
+}
+.ti-messages:before {
+  content: "\eb6c";
+}
+.ti-book:before {
+  content: "\ea39";
+}

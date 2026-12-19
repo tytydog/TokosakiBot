@@ -1,0 +1,106 @@
+.retrospective,
+#adjustDialog {
+  overflow-wrap: anywhere;
+}
+.retrospective {
+  margin: 16px 0 30px;
+}
+.reviewMetrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+.reviewMetrics div,
+.reviewItem,
+.historyRow {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 15px;
+}
+.reviewMetrics div {
+  background: var(--rail);
+}
+.reviewMetrics strong {
+  display: block;
+  font-size: 26px;
+  color: var(--accent);
+}
+.reviewGroup,
+.reviewHistory:not(:empty) {
+  margin-top: 25px;
+}
+.reviewGroup h2,
+.reviewHistory h2 {
+  margin: 0 0 8px;
+}
+.reviewInfo,
+.historyRow,
+.adjustMain,
+.adjustResult {
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+}
+.reviewItem,
+.historyRow {
+  margin: 10px 0;
+}
+.reviewItem .planActions {
+  margin-top: 12px;
+}
+.reviewItem button,
+.historyRow button {
+  justify-self: start;
+  padding: 8px 11px;
+}
+#adjustDialog p {
+  margin: 18px 0;
+}
+.adjustSettings,
+.adjustSlot {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.adjustSlot {
+  grid-template-columns: 1.4fr 1fr 1fr;
+  background: var(--rail);
+  border-radius: 14px;
+  padding: 12px;
+}
+#adjustDialog label {
+  color: var(--sub);
+  font-size: 14px;
+  min-width: 0;
+}
+#adjustDialog input {
+  margin-top: 5px;
+  display: block;
+  min-width: 0;
+  padding: 8px;
+}
+.adjustMessage:not(:empty) {
+  margin-top: 10px;
+  background: var(--soft);
+  padding: 11px;
+  border-radius: 10px;
+}
+@media (max-width: 550px) {
+  .reviewMetrics {
+    grid-template-columns: 1fr 1fr;
+  }
+  .reviewMetrics div {
+    padding: 10px;
+  }
+  #adjustDialog {
+    padding: 16px;
+  }
+  .adjustSlot {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .adjustSlot label:first-child {
+    grid-column: 1/-1;
+  }
+}

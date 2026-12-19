@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <link rel="icon" href="/static/icon-192.png" />
+    <link rel="stylesheet" href="/static/icons.css" />
+    <link rel="stylesheet" href="/static/personality.css" />
+    <script src="/static/personality.js" defer></script>
+    <link rel="stylesheet" href="/static/planner.css" />
+    <script src="/static/planner.js" defer></script>
+    <script src="/static/workspace.js" defer></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f5f4ee" />
+    <link rel="manifest" href="/static/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/static/icon-192.png" />
+    <title>Tokosaki · 常咲</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <script src="/static/review.js" defer></script>
+    <link rel="stylesheet" href="/static/retrospective.css" />
+    <script src="/static/retrospective.js" defer></script>
+    <link rel="stylesheet" href="/static/cognition.css" />
+    <script src="/static/cognition.js" defer></script>
+    <script src="/static/memory.js" defer></script>
+    <script src="/static/audit.js" defer></script>
+    <script src="/static/ui.js" defer></script>
+  </head>
+  <body>
+    <div id="shell" hidden>
+      <aside>
+        <div class="brand">
+          <img src="/static/icon-192.png" width="34" alt="" />Tokosaki <span lang="zh-CN">常咲</span>
+        </div>
+        <button id="newChat" class="primary">
+          <i class="ti ti-plus"></i>新对话
+        </button>
+        <nav id="navigation"></nav>
+        <div id="recent">
+          <small>最近对话</small>
+          <div id="sessions"></div>
+        </div>
+        <footer>
+          <button id="theme" title="切换主题">
+            <i class="ti ti-moon"></i>深色模式</button
+          ><button id="signout" hidden>退出</button>
+        </footer>
+      </aside>
+      <nav id="mobile"></nav>
+    </div>
+    <main>
+      <section id="login">
+        <h1>打开个人管家</h1>
+        <form id="auth">
+          <label
+            >访问密钥<input
+              id="key"
+              type="password"
+              required
+              autocomplete="current-password" /></label
+          ><button>进入</button>
+        </form>
+      </section>
+      <section id="work" hidden>
+        <div id="top"><span id="crumb"></span><span id="health"></span></div>
+        <section id="home" class="page">
+          <div id="dateLabel"></div>
+          <h1 id="greeting"></h1>
+          <div id="homeCompose"></div>
+          <div id="quick"></div>
+          <div class="duo">
+            <section class="panel">
+              <div class="row">
+                <h2>今日安排</h2>
+                <button id="addTask">＋ 添加</button>
+              </div>
+              <div id="week"></div>
+              <div id="todayItems"></div>
+            </section>
+            <section class="panel">
+              <div class="row">
+                <h2>近期目标</h2>
+                <button data-tab="goals">查看全部 ›</button>
+              </div>
+              <div id="homeGoals"></div>
+            </section>
+          </div>
+          <button class="card" id="pending"></button>
+        </section>
+        <section id="chat" class="page" hidden>
+          <div class="row" id="chatHead">
+            <select id="pick" aria-label="切换会话"></select
+            ><button id="rename">重命名</button
+            ><button id="removeChat">删除</button>
+          </div>
+          <div id="messages"></div>
+          <div id="dock"></div>
+        </section>
+        <section id="composer">
+          <form id="compose">
+            <div id="commandMenu" role="listbox" aria-label="指令库" hidden></div>
+            <textarea
+              id="msg"
+              rows="2"
+              required
+              placeholder="写下想法，或输入 / 查看指令…"
+              aria-controls="commandMenu"
+              aria-autocomplete="list"
+              aria-label="消息"
+            ></textarea>
+            <div class="row">
+              <label id="drop" title="上传资料" tabindex="0"
+                ><i class="ti ti-paperclip"></i>上传文件<input
+                  hidden
+                  id="upload"
+                  type="file"
+                  accept=".txt,.md,.csv,.docx,.xlsx,.pdf,.jpg,.jpeg,.png,.gif,.webp"
+              /></label>
+              <select id="mode" aria-label="操作">
+                <option value="auto">自动识别</option>
+                <option value="temporary">临时对话</option>
+                <option value="ask">分析规划</option>
+                <option value="save">记入资料库</option>
+              </select>
+              <button id="stop" type="button" hidden>停止</button
+              ><button class="primary" id="send" aria-label="发送">
+                <i class="ti ti-arrow-up"></i>
+              </button>
+            </div>
+          </form>
+        </section>
+        <section id="goals" class="page" hidden>
+          <div class="row">
+            <h1>目标</h1>
+            <button id="addGoal">＋ 新目标</button>
+          </div>
+          <p>给目标和任务填写相同标签，完成任务后自动更新进度。</p>
+          <div id="goalList"></div>
+        </section>
+        <section id="personality" class="page" hidden>
+          <div class="row">
+            <h1>人格与关系</h1>
+            <button id="newPersona">＋ 新人格</button>
+          </div>
+          <div class="personBar">
+            <select id="personaList" aria-label="编辑人格"></select
+            ><span id="revision"></span
+            ><button id="activate">启用此人格</button>
+          </div>
+          <div id="personTabs">
+            <button data-pane="identity">人设</button
+            ><button data-pane="bonds">相处记录</button
+            ><button data-pane="trial">预览与试聊</button
+            ><button data-pane="versions">版本历史</button>
+          </div>
+          <p id="personFeedback" role="status"></p>
+          <div id="identity" class="personPane">
+            <form id="personaForm">
+              <div class="personaGrid">
+                <div id="who" class="panel"><h2>身份与性格</h2></div>
+                <div class="panel" id="tone"><h2>相处方式</h2></div>
+              </div>
+              <div id="rules" class="panel"><h2>行为与情境</h2></div>
+              <div class="row">
+                <small id="saveHint"></small
+                ><button class="primary" id="savePersona">保存版本</button>
+              </div>
+            </form>
+          </div>
+          <div id="bonds" class="personPane" hidden>
+            <p>
+              当前人格独享这些记录。最近 16
+              条会带入后续对话，切换会话或恢复人设版本后仍会保留。
+            </p>
+            <form id="bondForm" class="panel">
+              <select id="bondKind" aria-label="相处类型"></select
+              ><textarea
+                id="bondBody"
+                required
+                maxlength="500"
+                placeholder="例如，我们约好周日一起复盘本周计划。"
+              ></textarea
+              ><button class="primary">记下来</button>
+            </form>
+            <div id="bondList"></div>
+          </div>
+          <div id="trial" class="personPane" hidden>
+            <div class="panel">
+              <h2>独立试聊</h2>
+              <p>
+                试聊使用编辑中的人设和本页试聊记录。个人资料、正式聊天和相处记录均隔离。调用
+                DeepSeek 会计入用量。
+              </p>
+              <div id="trialLog"></div>
+              <textarea
+                id="sample"
+                maxlength="2000"
+                placeholder="输入试聊问题，也可以用它预览本轮会检索到的记忆"
+              ></textarea>
+              <div class="personBar">
+                <button class="primary" id="testPersona">发送试聊</button
+                ><button id="clearTrial">清空试聊</button>
+              </div>
+            </div>
+            <div class="personBar">
+              <button id="previewDraft">预览草稿</button
+              ><button id="previewActive">预览当前生效提示词</button>
+            </div>
+            <div id="layers"></div>
+          </div>
+          <div id="versions" class="personPane" hidden>
+            <p>恢复会新增一个版本，保留原有历史。</p>
+            <div id="versionList"></div>
+            <div id="oldPreview"></div>
+          </div>
+        </section>
+        <section id="settings" class="page" hidden>
+          <h1>设置</h1>
+          <article id="startupPanel" hidden>
+            <div class="row">
+              <h2 id="startupHeading">开机自启动</h2>
+              <button type="button" id="startupSwitch" role="switch" aria-checked="false"
+                aria-labelledby="startupHeading" aria-describedby="startupState" disabled></button>
+            </div>
+            <p id="startupState" role="status">正在读取启动项…</p>
+            <small>登录 Windows 后在后台运行 Tokosaki 和已配置的 QQ 机器人，不自动打开网页。关闭开关不影响本次运行。</small>
+          </article>
+          <article>
+            <div class="row">
+              <h2>DeepSeek API 余额</h2>
+              <button type="button" id="refreshBalance">刷新余额</button>
+            </div>
+            <p id="balanceValue" role="status"></p>
+          </article>
+          <article id="usage"></article>
+          <article>
+            <details>
+              <summary>消息与网关诊断</summary>
+              <small>最近 50 条 · 各阶段可能重叠 · QQ 发送表示平台接口接受</small>
+              <div id="traceList" style="overflow-wrap:anywhere"></div>
+            </details>
+          </article>
+          <div id="settingsForm"></div>
+          <details id="qqPanel">
+            <summary>QQ 私聊绑定</summary>
+            <p id="pairState"></p>
+            <button id="pair">生成 5 分钟绑定口令</button>
+            <p id="pairCode"></p>
+          </details>
+        </section>
+        <section class="page" id="memory" hidden>
+          <h1 id="memoryTitle">记忆中心</h1>
+          <div id="overview"></div>
+          <button id="insightJump">认知与观察 ›</button>
+          <button id="auditJump">行为审计 ›</button>
+          <div class="row">
+            <select id="view" aria-label="记忆视图">
+              <option>全部记忆</option>
+              <option>认知与观察</option>
+              <option>行为审计</option>
+              <option>自身认知</option>
+              <option>我的画像</option>
+              <option>时间线</option>
+              <option>人物与项目</option>
+              <option>待确认</option>
+              <option>已失效</option>
+              <option>复盘报告</option>
+              <option>对话历史</option>
+            </select>
+            <button id="create">添加记忆</button>
+          </div>
+          <form id="lookup" class="row">
+            <input id="query" placeholder="搜索原文或描述相关意思" /><button>
+              搜索
+            </button>
+          </form>
+          <div id="results"></div>
+          <form id="preferences" hidden class="edit">
+            <label
+              ><input id="offline" type="checkbox" />仅本地检索，关闭 DeepSeek
+              调用</label
+            ><label
+              ><input id="auto" type="checkbox" />自动记住聊天中明确的个人事实和偏好</label
+            >
+            <label
+              >对话排程
+              <select id="schedule_mode">
+                <option value="manual">手动 · 只提供建议</option>
+                <option value="semi">半自动 · 确认后加入日历</option>
+                <option value="auto">全自动 · 直接入历并通知，可撤回</option>
+              </select>
+            </label>
+            <small
+              >在「自动识别」中描述任务、期限和时长。全自动可直接创建任务与日程。临时对话或关闭历史时不启用。</small
+            >
+            <label>禁记词（每行一个）<textarea id="blocked"></textarea></label>
+            <label
+              >对话保留天数，0 表示关闭<input
+                type="number"
+                min="0"
+                max="3650"
+                id="retention"
+            /></label>
+            <label
+              >DeepSeek API 密钥<input
+                id="modelKey"
+                type="password"
+                autocomplete="off"
+                placeholder="留空沿用当前配置"
+            /></label>
+            <p>
+              原件和向量保存在本机。联网提取和回答时，相关内容会发送至
+              DeepSeek。
+            </p>
+            <button>保存设置</button>
+          </form>
+        </section>
+        <section class="page" id="library" hidden>
+          <div class="row">
+            <h1>资料库</h1>
+            <button id="addFile">上传文件</button>
+          </div>
+          <select id="fileType" aria-label="资料分类">
+            <option>全部资料</option>
+            <option>文件</option>
+            <option>文字记录</option>
+            <option>图片</option>
+          </select>
+          <input id="search" placeholder="搜索文件、内容或日期" />
+          <div id="sources"></div>
+        </section>
+        <section class="page" id="plan" hidden>
+          <div class="row">
+            <h1>日历</h1>
+            <div class="planActions">
+              <button id="openPlan" class="primary">智能规划</button
+              ><button id="addEvent">＋ 添加日程</button>
+            </div>
+          </div>
+          <div id="planner" class="panel" hidden>
+            <div class="row">
+              <h2>智能规划</h2>
+              <button id="cancelPlan">取消草稿</button>
+            </div>
+            <p>先检查空闲时间，再逐项确认。未确认的草稿仅在当前页面保留。</p>
+            <form id="planForm">
+              <fieldset id="planControls">
+                <label
+                  >规划日期 · 北京时间<input required type="date" id="planDate"
+                /></label>
+                <div>
+                  <strong>我有空的时间</strong>
+                  <div id="windows"></div>
+                  <button type="button" id="addWindow">＋ 增加时段</button>
+                </div>
+                <label class="aiChoice"
+                  ><input type="checkbox" id="planAI" /> 用 DeepSeek
+                  拆解目标、估计耗时</label
+                >
+                <small
+                  >默认在本机排程。勾选后会发送候选任务、目标、截止日、偏好与空闲时段。</small
+                >
+                <button class="primary" id="generatePlan">生成规划草稿</button>
+              </fieldset>
+            </form>
+            <div id="planStatus" role="status"></div>
+            <div id="draftView" hidden>
+              <div id="planBasis"></div>
+              <div class="row">
+                <h2>日程草稿</h2>
+                <button id="addStep">＋ 手动添加</button>
+              </div>
+              <div id="planItems"></div>
+              <button id="revisePlan">重新设置时段</button>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="row">
+              <button id="prev">‹ 上月</button><strong id="month"></strong
+              ><button id="next">下月 ›</button>
+            </div>
+            <div id="grid"></div>
+          </div>
+          <select id="period" aria-label="显示范围">
+            <option value="selected">选中日期</option>
+            <option value="week">本周</option>
+            <option value="today">今天</option>
+            <option value="all">全部任务与日程</option>
+          </select>
+          <div id="agenda"></div>
+        </section>
+      </section>
+      <div role="status" id="status"></div>
+    </main>
+    <dialog id="adjustDialog" aria-labelledby="adjustTitle"></dialog>
+    <dialog id="detail">
+      <button id="close">关闭</button>
+      <h2 id="sourceName"></h2>
+      <pre id="original"></pre>
+      <button id="download">下载原件</button>
+      <img hidden id="preview" alt="原始图片" />
+      <div id="entries"></div>
+      <button id="forget">删除来源和全部关联记忆</button>
+    </dialog>
+  </body>
+</html>

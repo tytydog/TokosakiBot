@@ -1,0 +1,16 @@
+title = "Tokosaki"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "myai-api-key"
+description = "API key with sk- prefix"
+regex = '''\bsk-[A-Za-z0-9_-]{24,}'''
+keywords = ["sk-"]
+
+[[rules]]
+id = "myai-literal-secret"
+description = "Literal bot, model or local access secret"
+regex = '''(?i)\b(?:app[_-]?secret|client[_-]?secret|bot[_-]?token|(?:deepseek|model|bridge|web|api)[_-]?(?:api[_-]?)?key)\b["']?\s*[:=]\s*["']?([a-z0-9_./+=-]{16,})'''
+secretGroup = 1

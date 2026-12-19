@@ -1,0 +1,117 @@
+#personality .personBar,
+#personTabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 18px 0;
+}
+#personaList {
+  flex: 1;
+  min-width: 120px;
+}
+#revision,
+#personFeedback {
+  color: var(--accent);
+  font-size: 14px;
+}
+#personTabs {
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 9px;
+}
+#personTabs button {
+  border: 0;
+  background: transparent;
+  color: var(--sub);
+}
+#personTabs .selected {
+  background: var(--soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+.personaGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.personaGrid .panel {
+  margin: 0;
+  min-width: 0;
+}
+#personaForm label {
+  display: block;
+  color: var(--sub);
+  font-size: 14px;
+  margin-top: 14px;
+}
+#personaForm input,
+#personaForm textarea,
+#sample,
+#bondBody {
+  display: block;
+  margin-top: 6px;
+  color: var(--ink);
+  font-size: 15px;
+  background: var(--bg);
+}
+#personaForm .dial {
+  display: grid;
+  grid-template-columns: 44px 1fr 22px;
+  align-items: center;
+  gap: 14px;
+  margin: 24px 0;
+}
+#personaForm .dial input {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--accent);
+  min-width: 0;
+}
+#personaForm .dial span {
+  text-align: center;
+  color: var(--accent);
+  font-weight: bold;
+}
+#person-custom {
+  min-height: 120px;
+}
+#personaForm > .row {
+  position: sticky;
+  bottom: 0;
+  background: var(--bg);
+  padding: 12px 0;
+}
+#layers pre,
+#oldPreview pre {
+  max-height: 50vh;
+}
+#trialLog {
+  max-height: 34vh;
+  overflow: auto;
+}
+#bondBody {
+  margin: 14px 0;
+}
+#versionList small {
+  margin-right: auto;
+}
+@media (max-width: 760px) {
+  .personaGrid {
+    grid-template-columns: 1fr;
+  }
+  #personTabs button {
+    font-size: 13px;
+    padding: 7px;
+  }
+  #personaForm > .row {
+    bottom: 65px;
+  }
+  #personality .personBar {
+    gap: 7px;
+  }
+  #personality h1 {
+    font-size: 24px;
+  }
+}

@@ -1,0 +1,118 @@
+#planner {
+  scroll-margin-top: 75px;
+  overflow-wrap: anywhere;
+}
+.planActions,
+.planTimes {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.planTimes {
+  align-items: end;
+}
+.planTimes label {
+  flex: 1;
+  min-width: 105px;
+}
+.planTimes input,
+#planDate {
+  display: block;
+  margin-top: 5px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 9px;
+}
+#planDate {
+  max-width: 240px;
+}
+#planControls,
+.planItem {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+}
+#planControls {
+  margin-top: 18px;
+}
+#planControls button {
+  justify-self: start;
+}
+#planControls label,
+.planTimes label {
+  font-size: 14px;
+  color: var(--sub);
+}
+#windows .planTimes {
+  margin: 8px 0;
+}
+.planItem,
+#planBasis {
+  margin: 14px 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+#planBasis {
+  background: var(--rail);
+}
+#planBasis p,
+.planItem p {
+  margin: 4px 0;
+}
+#planBasis details {
+  padding: 12px;
+  margin: 10px 0 0;
+}
+.planSource {
+  display: block;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  padding: 4px 0;
+  text-align: left;
+  border: 0;
+  color: var(--accent);
+  background: transparent;
+}
+#planStatus:not(:empty),
+.planItem span:not(:empty) {
+  display: block;
+  margin-top: 12px;
+  color: var(--ink);
+  background: var(--soft);
+  border-radius: 10px;
+  padding: 10px;
+}
+.planItem span:empty {
+  display: none;
+}
+@media (max-width: 550px) {
+  #planner {
+    padding: 13px;
+  }
+  .planItem,
+  #planBasis {
+    padding: 11px;
+  }
+  .planActions button,
+  .planTimes button {
+    padding: 9px;
+  }
+  .planTimes {
+    gap: 6px;
+  }
+  .planTimes label {
+    min-width: 95px;
+  }
+  .planTimes input {
+    padding: 6px;
+  }
+  #plan > .row {
+    flex-wrap: wrap;
+  }
+}

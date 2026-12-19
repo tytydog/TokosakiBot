@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <title>Tokosaki</title>
+  <rect width="192" height="192" rx="42" fill="#295647"/>
+  <path fill="#fff9e9" d="M30 65h26q36 0 40 31 4-31 40-31h26q-6 29-39 29-19 0-19 25v35H88v-35q0-25-19-25-33 0-39-29Z"/>
+  <path fill="#ffb6aa" d="M96 81Q62 55 96 24q34 31 0 57Z"/>
+</svg>

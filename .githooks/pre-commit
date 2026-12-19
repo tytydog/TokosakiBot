@@ -1,0 +1,19 @@
+#!/bin/sh
+set -eu
+
+# Check the index, including files added with git add -f. Only use project rules.
+ignored=$(git ls-files --cached --ignored --exclude-from=.gitignore)
+if [ -n "$ignored" ]; then
+    echo "Commit blocked: ignored paths in the index. Review git ls-files -ci --exclude-from=.gitignore" >&2
+    exit 1
+fi
+
+scanner="$(git rev-parse --git-common-dir)/myai-tools/gitleaks.exe"
+if [ ! -x "$scanner" ]; then
+    scanner=$(command -v gitleaks) || {
+        echo "Commit blocked: install Gitleaks v8. See SECURITY.md." >&2
+        exit 1
+    }
+fi
+exec "$scanner" git --staged --pre-commit --config .gitleaks.toml \
+    --redact=100 --ignore-gitleaks-allow --no-banner --no-color .

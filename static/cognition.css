@@ -1,0 +1,110 @@
+#insightJump {
+  margin: 0 0 14px;
+  background: var(--soft);
+  color: var(--accent);
+}
+.cognition {
+  margin-top: 16px;
+  overflow-wrap: anywhere;
+}
+.cogTabs,
+.cogStats {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.cogTabs button {
+  padding: 8px 12px;
+}
+.cogTabs [aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--white);
+}
+.cogPanel {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 14px 0;
+  padding: 20px;
+  border-radius: 17px;
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+.cogPanel h2,
+.cogPanel h3,
+.cogPanel p,
+.cogStats,
+.cogPanel details {
+  margin: 0;
+}
+.cogPanel h3 {
+  margin-top: 8px;
+  font-size: 16px;
+}
+.cogStats > div {
+  background: var(--rail);
+  border-radius: 12px;
+  padding: 14px;
+  flex: 1;
+}
+.cogStats strong {
+  display: block;
+  font-size: 22px;
+  color: var(--accent);
+}
+.proposal,
+.memoryRank {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.proposal input {
+  display: block;
+  margin-top: 5px;
+}
+.cogPanel button {
+  white-space: normal;
+  text-align: left;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.cogPanel details {
+  padding: 12px;
+}
+.cogPanel details button {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+}
+.cogPanel details small {
+  display: block;
+  margin-top: 10px;
+}
+.memoryRank {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+.memoryRank button {
+  grid-column: 1/-1;
+}
+@media (max-width: 540px) {
+  .cogPanel {
+    padding: 13px;
+  }
+  .cogTabs {
+    gap: 4px;
+  }
+  .cogTabs button {
+    font-size: 13px;
+    padding: 7px;
+  }
+  .cogStats > div {
+    padding: 10px;
+  }
+  .cogStats strong {
+    font-size: 18px;
+  }
+}

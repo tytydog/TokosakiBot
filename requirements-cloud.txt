@@ -1,0 +1,6 @@
+-r requirements.txt
+gunicorn==26.2.0
+websockets>=15,<17
+onnxruntime
+tokenizers==0.23.3
+numpy

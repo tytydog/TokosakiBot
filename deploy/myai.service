@@ -1,0 +1,25 @@
+[Unit]
+Description=Tokosaki personal assistant
+After=network-online.target
+
+[Service]
+User=myai
+Group=myai
+WorkingDirectory=/opt/myai
+Environment=MYAI_DATA=/var/lib/myai HOME=/var/lib/myai
+Environment=MYAI_ENV=production MYAI_QQ=0 MYAI_BATCH=4 MYAI_THREADS=1
+Environment=OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false MALLOC_ARENA_MAX=2
+ExecStart=/opt/myai/.venv/bin/gunicorn --no-control-socket --workers 1 --threads 3 --timeout 180 --bind 127.0.0.1:8788 cloud:app
+Restart=on-failure
+UMask=0077
+PrivateTmp=yes
+ProtectHome=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/myai
+MemoryMax=512M
+CPUQuota=100%
+Nice=5
+
+[Install]
+WantedBy=multi-user.target
